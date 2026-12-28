@@ -1,0 +1,407 @@
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+body {
+    font-family: "Segoe UI", system-ui, -apple-system, Roboto, Arial, sans-serif;
+    background: whitesmoke;
+    color: darkslategray;
+    font-size: 15px;
+    line-height: 1.5;
+}
+h1, h2, h3 {
+    font-family: Georgia, "Times New Roman", serif;
+    color: midnightblue;
+}
+a {
+    color: royalblue;
+    text-decoration: none;
+}
+a:hover {
+    text-decoration: underline;
+}
+.sidebar {
+    position: fixed;
+    top: 0;
+    left: 0;
+    bottom: 0;
+    width: 250px;
+    background: linear-gradient(180deg, midnightblue 0%, midnightblue 100%);
+    color: white;
+    padding: 26px 14px;
+    overflow-y: auto;
+    box-shadow: 4px 0 20px color-mix(in srgb, midnightblue 25%, transparent);
+}
+.sidebar h2 {
+    color: white;
+    font-size: 21px;
+    padding: 0 10px 10px;
+    letter-spacing: .5px;
+}
+.sidebar h2::before {
+    content: "\2696  ";
+    color: sandybrown;
+}
+.sidebar .role {
+    margin: 0 10px 22px;
+    padding: 7px 12px;
+    font-size: 13px;
+    background: color-mix(in srgb, white 8%, transparent);
+    border-radius: 20px;
+    color: lightgray;
+}
+.sidebar a {
+    display: block;
+    color: gainsboro;
+    padding: 11px 14px;
+    margin-bottom: 3px;
+    border-radius: 10px;
+    border-left: 4px solid transparent;
+    transition: .2s;
+}
+.sidebar a:hover {
+    background: color-mix(in srgb, white 9%, transparent);
+    color: white;
+    text-decoration: none;
+    padding-left: 18px;
+}
+.sidebar a.active {
+    background: color-mix(in srgb, sandybrown 18%, transparent);
+    border-left-color: sandybrown;
+    color: white;
+    font-weight: 600;
+}
+.sidebar a:last-of-type {
+    margin-top: 18px;
+    border-top: 1px solid color-mix(in srgb, white 12%, transparent);
+    border-radius: 0 0 10px 10px;
+}
+.sidebar a:last-of-type:hover {
+    background: color-mix(in srgb, indianred 25%, transparent);
+}
+.main {
+    margin-left: 250px;
+    padding: 32px 40px;
+    animation: fade .4s ease;
+}
+.main h1 {
+    font-size: 30px;
+    margin-bottom: 6px;
+}
+.main h1::after {
+    content: "";
+    display: block;
+    width: 56px;
+    height: 4px;
+    margin-top: 8px;
+    background: sandybrown;
+    border-radius: 4px;
+}
+.main h3 {
+    margin: 22px 0 10px;
+    font-size: 18px;
+    text-align: left;
+}
+.main > h3:first-of-type {
+    margin-top: 18px;
+}
+.success {
+    color: seagreen;
+    font-weight: 600;
+    margin: 14px 0;
+    text-align: left;
+}
+.note {
+    color: slategray;
+    font-size: 13px;
+    margin-top: 30px;
+    padding-top: 14px;
+    border-top: 1px solid lavender;
+}
+.center {
+    text-align: left;
+}
+@keyframes fade {
+    from {
+        opacity: 0;
+        transform: translateY(8px);
+    }
+    to {
+        opacity: 1;
+        transform: none;
+    }
+}
+.cards {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 18px;
+    margin: 24px 0;
+}
+.card {
+    position: relative;
+    overflow: hidden;
+    background: white;
+    padding: 22px;
+    border-radius: 14px;
+    box-shadow: 0 4px 18px color-mix(in srgb, midnightblue 8%, transparent);
+    border-top: 4px solid sandybrown;
+    transition: .25s;
+}
+.card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 10px 26px color-mix(in srgb, midnightblue 15%, transparent);
+}
+.card::after {
+    content: "";
+    position: absolute;
+    right: -24px;
+    bottom: -24px;
+    width: 90px;
+    height: 90px;
+    border-radius: 50%;
+    background: beige;
+}
+.card:nth-child(2) {
+    border-top-color: royalblue;
+}
+.card:nth-child(3) {
+    border-top-color: goldenrod;
+}
+.card:nth-child(4) {
+    border-top-color: mediumslateblue;
+}
+.card:nth-child(5) {
+    border-top-color: seagreen;
+}
+.card:nth-child(6) {
+    border-top-color: indianred;
+}
+.card .num {
+    position: relative;
+    z-index: 1;
+    font-size: 36px;
+    font-weight: 700;
+    color: midnightblue;
+    line-height: 1.1;
+}
+.card .label {
+    position: relative;
+    z-index: 1;
+    color: slategray;
+    margin-top: 6px;
+    font-size: 14px;
+}
+.table-wrap {
+    overflow-x: auto;
+    background: white;
+    border-radius: 14px;
+    box-shadow: 0 4px 18px color-mix(in srgb, midnightblue 8%, transparent);
+    margin: 18px 0 26px;
+}
+table {
+    width: 100%;
+    border-collapse: collapse;
+    background: white;
+}
+th {
+    background: midnightblue;
+    color: white;
+    font-size: 12px;
+    text-transform: uppercase;
+    letter-spacing: .8px;
+    text-align: left;
+    padding: 14px 16px;
+    white-space: nowrap;
+}
+td {
+    padding: 13px 16px;
+    border-bottom: 1px solid lavender;
+    vertical-align: top;
+}
+tbody tr:hover, table tr:hover td {
+    background: ghostwhite;
+}
+tr:last-child td {
+    border-bottom: none;
+}
+td form {
+    display: inline-block;
+    margin: 4px 0 0;
+}
+td a {
+    font-weight: 600;
+    margin-right: 8px;
+}
+td a:hover {
+    color: midnightblue;
+}
+fieldset {
+    background: white;
+    border: none;
+    border-radius: 14px;
+    box-shadow: 0 4px 18px color-mix(in srgb, midnightblue 8%, transparent);
+    padding: 26px;
+    margin: 20px 0 26px;
+    max-width: 540px;
+}
+legend {
+    font-weight: 700;
+    color: midnightblue;
+    font-size: 17px;
+    padding: 0 8px;
+}
+input, select, textarea {
+    padding: 10px 12px;
+    border: 1.5px solid gainsboro;
+    border-radius: 10px;
+    font-size: 15px;
+    font-family: inherit;
+    color: darkslategray;
+    background: white;
+    margin: 4px 0;
+    transition: .2s;
+}
+input:focus, select:focus, textarea:focus {
+    outline: none;
+    border-color: sandybrown;
+    box-shadow: 0 0 0 4px color-mix(in srgb, sandybrown 20%, transparent);
+    background: white;
+}
+fieldset input[type="text"], fieldset input[type="email"], fieldset input[type="password"],
+fieldset select, fieldset textarea {
+    width: 100%;
+}
+textarea {
+    resize: vertical;
+    min-height: 76px;
+}
+input[type="checkbox"] {
+    width: auto;
+    margin-right: 6px;
+    accent-color: midnightblue;
+}
+.error {
+    color: indianred;
+    font-size: 14px;
+    font-weight: 600;
+    min-height: 18px;
+}
+input[type="submit"], input[type="button"], button {
+    background: midnightblue;
+    color: white;
+    border: none;
+    padding: 10px 20px;
+    border-radius: 10px;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+    margin: 4px 4px 4px 0;
+    transition: .2s;
+}
+input[type="submit"]:hover, input[type="button"]:hover, button:hover {
+    background: midnightblue;
+    transform: translateY(-1px);
+    box-shadow: 0 6px 14px color-mix(in srgb, midnightblue 25%, transparent);
+}
+button[value="inactive"], input[name="reject"], input[name="delete"] {
+    background: indianred;
+}
+button[value="active"], input[name="verify"] {
+    background: seagreen;
+}
+td button, td input[type="submit"] {
+    padding: 7px 14px;
+    font-size: 13px;
+}
+.badge {
+    display: inline-block;
+    padding: 4px 12px;
+    border-radius: 20px;
+    font-size: 12px;
+    font-weight: 700;
+    text-transform: capitalize;
+    background: lavender;
+    color: slategray;
+}
+.badge::before {
+    content: "\25CF  ";
+    font-size: 9px;
+}
+.badge.active, .badge.verified, .badge.resolved, .badge.closed {
+    background: gainsboro;
+    color: seagreen;
+}
+.badge.inactive, .badge.rejected, .badge.suspended {
+    background: mistyrose;
+    color: brown;
+}
+.badge.pending, .badge.ongoing, .badge.open {
+    background: blanchedalmond;
+    color: saddlebrown;
+}
+.badge.in_progress, .badge.in_review {
+    background: lavender;
+    color: royalblue;
+}
+.login-page {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 100vh;
+    padding: 24px;
+    background: radial-gradient(circle at 20% 15%, darkslateblue 0, transparent 45%),
+                radial-gradient(circle at 85% 90%, saddlebrown 0, transparent 40%), midnightblue;
+}
+.login-box {
+    background: white;
+    padding: 38px;
+    width: 430px;
+    max-width: 100%;
+    border-radius: 18px;
+    box-shadow: 0 25px 60px color-mix(in srgb, black 40%, transparent);
+    border-top: 5px solid sandybrown;
+    animation: fade .5s ease;
+}
+.login-box h1, .login-box h2 {
+    text-align: center;
+    font-size: 25px;
+    margin-bottom: 14px;
+}
+.login-box h2 {
+    font-size: 20px;
+    color: slategray;
+}
+.login-box fieldset {
+    box-shadow: none;
+    padding: 0;
+    margin: 8px 0 0;
+    max-width: none;
+}
+.login-box legend {
+    font-size: 18px;
+    padding: 0 0 12px;
+}
+.login-box input[type="submit"] {
+    padding: 11px 26px;
+}
+.login-box center {
+    margin-top: 10px;
+}
+.login-box p.center {
+    text-align: center;
+    color: slategray;
+    font-size: 13px;
+    margin-top: 18px;
+}
+@media (max-width: 800px) {
+    .sidebar {
+        position: static;
+        width: 100%;
+        box-shadow: none;
+    }
+    .main {
+        margin-left: 0;
+        padding: 22px 16px;
+    }
+}
