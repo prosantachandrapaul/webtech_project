@@ -1,0 +1,57 @@
+body {
+    margin: 0;
+    font-family: Arial, sans-serif;
+    background-color: aliceblue;
+}
+h1{
+	text-align: center;
+	color: navy;
+}
+h3{
+	margin:20px;
+	text-align:right;
+}
+a{
+	margin:15px;
+}
+fieldset{
+	margin:20px;
+}
+table{
+	border:1px solid black;
+	border-collapse:collapse;
+	margin: auto;
+}
+th,td{
+	border:1px solid black;
+	padding:10px;
+	text-align:center;
+	font-family:Arial;
+}
+span{
+	color:green;
+	text-align:center;
+}
+form {
+    width: 200px;
+    margin: auto; 
+}
+
+form label {
+    display: block;
+    margin-top: 10px;
+}
+
+form input[type="text"],
+form input[type="number"] {
+    width: 220px;
+    padding: 5px;
+    margin-top: 4px;
+    box-sizing: border-box;
+}
+
+form input[type="submit"],
+form input[type="button"] {
+    margin-top: 15px;
+    margin-right: 8px;
+}
